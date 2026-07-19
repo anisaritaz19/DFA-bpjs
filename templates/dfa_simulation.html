@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}DFA Simulation{% endblock %}
+
+{% block content %}
+
+<section class="pt-3 pb-4">
+  <div class="container">
+    <div class="text-center mb-5 reveal" style="max-width: 680px; margin-inline: auto;">
+      <span class="eyebrow">Simulasi Interaktif</span>
+      <h1 class="mt-2">Simulasi Perpindahan State DFA</h1>
+      <p class="text-muted-custom fs-5">Masukkan sebuah string dan lihat bagaimana DFA berpindah dari satu state ke state lain, karakter demi karakter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pt-0">
+  <div class="container">
+    <div class="card-custom mb-4 reveal">
+      <form id="simulation-form" class="row g-3 align-items-end">
+        <div class="col-md-8">
+          <label for="simulation-input" class="form-label fw-semibold small">String Input</label>
+          <input type="text" id="simulation-input" class="form-control form-control-custom" placeholder="Contoh: 0001234567890" maxlength="20" autocomplete="off">
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+          <button type="submit" class="btn-primary-custom flex-fill justify-content-center">Jalankan</button>
+        </div>
+      </form>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        {% for contoh in contoh_nomor %}
+        <button type="button" class="btn btn-sm btn-outline-custom py-1 px-3 btn-example-nomor" data-nomor="{{ contoh.nomor }}">{{ contoh.nomor }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7 reveal">
+        <div class="card-custom h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="mb-0">Jejak Perpindahan State</h6>
+            <button id="btn-play-simulation" class="btn btn-sm btn-outline-custom py-1 px-3" disabled>&#9654; Putar Animasi</button>
+          </div>
+          <div id="simulation-track" class="d-flex flex-wrap align-items-center gap-1 p-3 rounded-3" style="background-color: var(--color-cream); min-height: 100px; overflow-x: auto;">
+            <span class="text-muted-custom small">Masukkan string lalu klik "Jalankan" untuk memulai simulasi.</span>
+          </div>
+          <div id="simulation-result" class="mt-1"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 reveal">
+        <div class="card-custom h-100">
+          <h6 class="mb-3">Log Transisi Detail</h6>
+          <div id="simulation-log" style="max-height: 360px; overflow-y: auto;">
+            <span class="text-muted-custom small">Log akan muncul di sini setelah simulasi dijalankan.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TABEL TRANSISI ============================ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow">Referensi</span>
+      <h2 class="mt-2">Tabel Fungsi Transisi (&delta;)</h2>
+      <p class="text-muted-custom">Karena seluruh 10 digit (0-9) memiliki perilaku transisi yang identik pada tiap state, tabel berikut disederhanakan.</p>
+    </div>
+    <div class="table-responsive reveal">
+      <table class="table table-custom mb-0">
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>Input 0-9 &#8594; Next State</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in tabel_transisi %}
+          <tr>
+            <td class="font-mono fw-semibold">{{ row.state }}</td>
+            <td class="font-mono">&#8594; {{ row.on_digit_0_9 }}</td>
+            <td class="text-muted-custom">{{ row.keterangan }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
+{% endblock %}

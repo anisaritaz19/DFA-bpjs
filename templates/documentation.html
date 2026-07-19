@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Documentation{% endblock %}
+
+{% block content %}
+
+<section class="pt-3 pb-4">
+  <div class="container">
+    <div class="text-center mb-5 reveal" style="max-width: 680px; margin-inline: auto;">
+      <span class="eyebrow">Dokumentasi</span>
+      <h1 class="mt-2">Dokumentasi Teknis Proyek</h1>
+      <p class="text-muted-custom fs-5">Ringkasan arsitektur, cara menjalankan, dan struktur kode dari aplikasi ini.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 reveal">
+        <div class="card-custom h-100">
+          <div class="icon-badge blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+          </div>
+          <h5>Struktur Proyek</h5>
+          <div class="code-block mt-2" style="font-size: 0.78rem;">
+app.py<br>
+requirements.txt<br>
+Procfile<br>
+runtime.txt<br>
+railway.json<br>
+routes/main_routes.py<br>
+utils/dfa.py<br>
+data/examples.py<br>
+templates/*.html<br>
+static/css, static/js
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 reveal">
+        <div class="card-custom h-100">
+          <div class="icon-badge green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <h5>Menjalankan Secara Lokal</h5>
+          <div class="code-block mt-2" style="font-size: 0.8rem;">
+<span class="cm"># 1. Buat virtual environment</span><br>
+python -m venv venv<br>
+venv\Scripts\activate<br><br>
+<span class="cm"># 2. Install dependencies</span><br>
+pip install -r requirements.txt<br><br>
+<span class="cm"># 3. Jalankan aplikasi</span><br>
+python app.py
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 reveal">
+        <div class="card-custom h-100">
+          <div class="icon-badge cream">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/></svg>
+          </div>
+          <h5>Deploy ke Railway</h5>
+          <p class="small text-muted-custom">Project ini sudah dilengkapi <code>Procfile</code>, <code>runtime.txt</code>, dan <code>railway.json</code> sehingga siap di-deploy langsung tanpa konfigurasi tambahan.</p>
+          <ol class="small text-muted-custom ps-3 mb-0">
+            <li>Push repository ke GitHub</li>
+            <li>Buat New Project di Railway &rarr; Deploy from GitHub Repo</li>
+            <li>Railway otomatis mendeteksi Nixpacks &amp; Procfile</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ API ENDPOINTS ============================ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow">Referensi API</span>
+      <h2 class="mt-2">Endpoint yang Tersedia</h2>
+    </div>
+    <div class="table-responsive reveal">
+      <table class="table table-custom mb-0">
+        <thead>
+          <tr><th>Method</th><th>Endpoint</th><th>Deskripsi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-mono">GET</td><td class="font-mono">/</td><td class="text-muted-custom">Halaman Home</td></tr>
+          <tr><td class="font-mono">GET</td><td class="font-mono">/about-dfa</td><td class="text-muted-custom">Penjelasan konsep DFA</td></tr>
+          <tr><td class="font-mono">GET / POST</td><td class="font-mono">/bpjs-validator</td><td class="text-muted-custom">Form validasi Nomor BPJS</td></tr>
+          <tr><td class="font-mono">POST</td><td class="font-mono">/api/validate</td><td class="text-muted-custom">Validasi via AJAX, mengembalikan JSON</td></tr>
+          <tr><td class="font-mono">GET</td><td class="font-mono">/dfa-simulation</td><td class="text-muted-custom">Halaman simulasi interaktif</td></tr>
+          <tr><td class="font-mono">POST</td><td class="font-mono">/api/simulate</td><td class="text-muted-custom">Trace simulasi step-by-step, JSON</td></tr>
+          <tr><td class="font-mono">GET</td><td class="font-mono">/state-diagram</td><td class="text-muted-custom">Diagram &amp; tabel transisi DFA</td></tr>
+          <tr><td class="font-mono">GET / POST</td><td class="font-mono">/contact</td><td class="text-muted-custom">Formulir kontak</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FORMAL SPEC ============================ -->
+<section>
+  <div class="container">
+    <div class="card-custom reveal">
+      <h5 class="mb-3">Ringkasan Implementasi Kelas <span class="font-mono">BPJSDFA</span></h5>
+      <ul class="text-muted-custom small mb-0" style="line-height: 2;">
+        <li><span class="font-mono">delta(state, symbol)</span> — fungsi transisi eksplisit, tanpa regex</li>
+        <li><span class="font-mono">run(input_string)</span> — menjalankan DFA dan mengembalikan trace lengkap</li>
+        <li><span class="font-mono">get_formal_definition()</span> — mengembalikan 5-tuple (Q, &Sigma;, q0, F)</li>
+        <li><span class="font-mono">get_transition_table_grouped()</span> — tabel transisi untuk ditampilkan</li>
+        <li><span class="font-mono">get_simple_state_diagram_edges()</span> — edge list untuk diagram state</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

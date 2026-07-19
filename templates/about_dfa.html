@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}About DFA{% endblock %}
+
+{% block content %}
+
+<section class="pt-3">
+  <div class="container">
+    <div class="text-center mb-5 reveal" style="max-width: 720px; margin-inline: auto;">
+      <span class="eyebrow">Teori Bahasa dan Otomata</span>
+      <h1 class="mt-2">Apa itu Deterministic Finite Automata?</h1>
+      <p class="text-muted-custom fs-5">
+        DFA adalah mesin abstrak yang membaca sebuah string simbol demi simbol dan
+        memutuskan apakah string tersebut diterima atau ditolak berdasarkan aturan
+        transisi yang bersifat deterministik — setiap state hanya punya tepat satu
+        tujuan untuk setiap simbol input.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 5-TUPLE ============================ -->
+<section class="pt-0">
+  <div class="container">
+    <div class="card-custom reveal">
+      <h4 class="mb-4">Definisi Formal: 5-Tuple DFA</h4>
+      <p class="text-muted-custom">Sebuah DFA didefinisikan secara matematis sebagai <strong>M = (Q, &Sigma;, &delta;, q<sub>0</sub>, F)</strong>, dengan penjelasan sebagai berikut:</p>
+
+      <div class="row g-4 mt-2">
+        <div class="col-md-6 col-lg-4">
+          <div class="p-3 rounded-3" style="background-color: var(--color-cream);">
+            <span class="font-mono fw-bold">Q</span>
+            <p class="small text-muted-custom mb-0 mt-1">Himpunan berhingga dari seluruh state yang mungkin. Pada proyek ini: {{ definisi.jumlah_state }} state (q0 sampai q13, dan qtrap).</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="p-3 rounded-3" style="background-color: var(--color-cream);">
+            <span class="font-mono fw-bold">&Sigma; (Sigma)</span>
+            <p class="small text-muted-custom mb-0 mt-1">Himpunan alfabet input yang valid. Pada proyek ini: {{ '{' }}{{ definisi.Sigma | join(', ') }}{{ '}' }}.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="p-3 rounded-3" style="background-color: var(--color-cream);">
+            <span class="font-mono fw-bold">&delta; (delta)</span>
+            <p class="small text-muted-custom mb-0 mt-1">Fungsi transisi: Q &times; &Sigma; &#8594; Q. Menentukan state tujuan dari state saat ini dan simbol yang dibaca.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="p-3 rounded-3" style="background-color: var(--color-cream);">
+            <span class="font-mono fw-bold">q<sub>0</sub></span>
+            <p class="small text-muted-custom mb-0 mt-1">State awal, tempat DFA mulai membaca input. Pada proyek ini: <strong>{{ definisi.q0 }}</strong>.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="p-3 rounded-3" style="background-color: var(--color-cream);">
+            <span class="font-mono fw-bold">F</span>
+            <p class="small text-muted-custom mb-0 mt-1">Himpunan state penerimaan (accept). Pada proyek ini: {{ '{' }}{{ definisi.F | join(', ') }}{{ '}' }}.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="p-3 rounded-3" style="background-color: var(--color-danger-soft);">
+            <span class="font-mono fw-bold">qtrap</span>
+            <p class="small text-muted-custom mb-0 mt-1">State jebakan (dead state) — begitu masuk, DFA tidak pernah bisa kembali ke state penerimaan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MENGAPA DFA BUKAN REGEX ============================ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal">
+        <span class="eyebrow">Perbedaan Pendekatan</span>
+        <h2 class="mt-2 mb-3">Mengapa DFA murni, bukan Regular Expression?</h2>
+        <p class="text-muted-custom">
+          Regular expression pada dasarnya adalah notasi ringkas yang, di balik layar,
+          juga dikompilasi menjadi automata. Proyek ini sengaja mengimplementasikan
+          fungsi transisi secara eksplisit agar proses pengambilan keputusan pada
+          setiap karakter terlihat jelas, dapat ditelusuri (traceable), dan dapat
+          disimulasikan langkah demi langkah di halaman DFA Simulation.
+        </p>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="code-block">
+<span class="cm"># Bukan seperti ini (regex):</span><br>
+<span class="cm"># re.match(r"^[0-9]{13}$", input_string)</span><br><br>
+<span class="kw">def</span> delta(state, symbol):<br>
+&nbsp;&nbsp;<span class="kw">if</span> symbol <span class="kw">not in</span> alphabet:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> "qtrap"<br>
+&nbsp;&nbsp;<span class="kw">return</span> transition_table[(state, symbol)]
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ JENIS OTOMATA LAIN ============================ -->
+<section>
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow">Konteks Lebih Luas</span>
+      <h2 class="mt-2">Keluarga Otomata dalam Teori Bahasa Formal</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="card-custom h-100">
+          <div class="icon-badge blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h6>DFA</h6>
+          <p class="small text-muted-custom mb-0">Setiap state punya tepat satu transisi per simbol. Digunakan pada proyek ini.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="card-custom h-100">
+          <div class="icon-badge green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>
+          </div>
+          <h6>NFA</h6>
+          <p class="small text-muted-custom mb-0">Satu state bisa punya banyak transisi (atau nol) untuk simbol yang sama.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="card-custom h-100">
+          <div class="icon-badge cream">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16"/></svg>
+          </div>
+          <h6>Pushdown Automata</h6>
+          <p class="small text-muted-custom mb-0">DFA/NFA yang ditambah stack, mampu mengenali context-free language.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="card-custom h-100">
+          <div class="icon-badge blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M7 8v8M17 8v8"/></svg>
+          </div>
+          <h6>Turing Machine</h6>
+          <p class="small text-muted-custom mb-0">Model komputasi paling umum dengan pita baca-tulis tak terbatas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pt-0">
+  <div class="container text-center reveal">
+    <a href="{{ url_for('main.state_diagram') }}" class="btn-outline-custom me-2">Lihat State Diagram</a>
+    <a href="{{ url_for('main.dfa_simulation') }}" class="btn-primary-custom">Coba Simulasi &#8594;</a>
+  </div>
+</section>
+
+{% endblock %}

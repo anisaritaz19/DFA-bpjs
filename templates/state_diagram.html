@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}State Diagram{% endblock %}
+
+{% block content %}
+
+<section class="pt-3 pb-4">
+  <div class="container">
+    <div class="text-center mb-5 reveal" style="max-width: 680px; margin-inline: auto;">
+      <span class="eyebrow">Visualisasi</span>
+      <h1 class="mt-2">Diagram State DFA</h1>
+      <p class="text-muted-custom fs-5">Diagram berikut menggambarkan seluruh state dan transisi dari DFA validator Nomor BPJS Kesehatan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pt-0">
+  <div class="container">
+    <div class="card-custom reveal" style="overflow-x: auto;">
+      <svg viewBox="0 0 1400 340" xmlns="http://www.w3.org/2000/svg" style="min-width: 1300px; width: 100%; height: auto;" role="img" aria-label="Diagram state DFA validasi BPJS">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#8A867D"/>
+          </marker>
+          <marker id="arrow-danger" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#B4573F"/>
+          </marker>
+        </defs>
+
+        <!-- start arrow -->
+        <line x1="10" y1="90" x2="55" y2="90" stroke="#3E7C97" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="10" y="75" font-family="JetBrains Mono, monospace" font-size="12" fill="#4B4841">start</text>
+
+        <!-- q0..q13 chain (drawn via loop-like repetition, 14 nodes) -->
+        {% set spacing = 95 %}
+        {% for i in range(0, 14) %}
+          {% set cx = 90 + i * spacing %}
+          <circle cx="{{ cx }}" cy="90" r="28"
+            fill="{{ '#C9E4D4' if i == 13 else '#DCEEF6' }}"
+            stroke="{{ '#4C8B6C' if i == 13 else '#3E7C97' }}"
+            stroke-width="{{ '4' if i == 13 else '2' }}"
+          />
+          {% if i == 13 %}
+          <circle cx="{{ cx }}" cy="90" r="22" fill="none" stroke="#4C8B6C" stroke-width="1.5"/>
+          {% endif %}
+          <text x="{{ cx }}" y="95" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="{{ '#4C8B6C' if i == 13 else '#3E7C97' }}">q{{ i }}</text>
+
+          {% if i < 13 %}
+          <line x1="{{ cx + 28 }}" y1="90" x2="{{ cx + spacing - 28 }}" y2="90" stroke="#8A867D" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <text x="{{ cx + spacing/2 }}" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4B4841">0-9</text>
+          {% endif %}
+        {% endfor %}
+
+        <!-- qtrap node -->
+        <circle cx="700" cy="260" r="30" fill="#F3DDD5" stroke="#B4573F" stroke-width="2"/>
+        <text x="700" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#B4573F">qtrap</text>
+
+        <!-- self loop on qtrap -->
+        <path d="M 685 285 C 665 320, 735 320, 715 285" stroke="#B4573F" stroke-width="1.5" fill="none" marker-end="url(#arrow-danger)"/>
+        <text x="700" y="335" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#B4573F">0-9 / lainnya</text>
+
+        <!-- q13 to qtrap (overflow) -->
+        <line x1="1325" y1="105" x2="725" y2="245" stroke="#B4573F" stroke-width="1.5" marker-end="url(#arrow-danger)" stroke-dasharray="4 3"/>
+        <text x="1010" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#B4573F">0-9 (kepanjangan)</text>
+
+        <!-- some early states to qtrap (non-digit) representative -->
+        <line x1="300" y1="115" x2="672" y2="245" stroke="#B4573F" stroke-width="1.2" marker-end="url(#arrow-danger)" stroke-dasharray="3 3" opacity="0.55"/>
+        <text x="450" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#B4573F" opacity="0.8">simbol &#8713; Sigma</text>
+      </svg>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-md-4 reveal">
+        <div class="card-custom h-100">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="state-node start" style="width:36px;height:36px;font-size:0.7rem;">q0</span>
+            <strong>State Awal</strong>
+          </div>
+          <p class="small text-muted-custom mb-0">Titik mulai pembacaan string, ditandai anak panah "start" tanpa asal state.</p>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="card-custom h-100">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="state-node accept" style="width:36px;height:36px;font-size:0.7rem;">q13</span>
+            <strong>State Penerimaan</strong>
+          </div>
+          <p class="small text-muted-custom mb-0">Lingkaran ganda menandakan accept state — jika DFA berhenti di sini, input diterima.</p>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="card-custom h-100">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="state-node trap" style="width:36px;height:36px;font-size:0.65rem;">qtrap</span>
+            <strong>State Jebakan</strong>
+          </div>
+          <p class="small text-muted-custom mb-0">Dead state — begitu masuk, DFA tidak bisa kembali ke state penerimaan mana pun.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TABEL TRANSISI LENGKAP ============================ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow">Referensi Lengkap</span>
+      <h2 class="mt-2">Tabel Transisi &delta;: Q &times; &Sigma; &#8594; Q</h2>
+    </div>
+    <div class="table-responsive reveal">
+      <table class="table table-custom mb-0">
+        <thead>
+          <tr><th>State (q)</th><th>Transisi untuk digit 0-9</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+          {% for row in tabel_transisi %}
+          <tr>
+            <td class="font-mono fw-semibold">{{ row.state }}</td>
+            <td class="font-mono">{{ row.state }} + digit &#8594; {{ row.on_digit_0_9 }}</td>
+            <td class="text-muted-custom">{{ row.keterangan }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

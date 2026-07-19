@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}BPJS Validator{% endblock %}
+
+{% block content %}
+
+<section class="pt-3 pb-4">
+  <div class="container">
+    <div class="text-center mb-5 reveal" style="max-width: 640px; margin-inline: auto;">
+      <span class="eyebrow">Validasi Format</span>
+      <h1 class="mt-2">BPJS Kesehatan Number Validator</h1>
+      <p class="text-muted-custom fs-5">Masukkan Nomor BPJS Kesehatan untuk divalidasi langsung oleh mesin DFA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <!-- FORM VALIDASI -->
+      <div class="col-lg-7 reveal">
+        <div class="card-custom">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="icon-badge blue mb-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h5 class="mb-0">Form Validasi</h5>
+          </div>
+
+          <form method="POST" action="{{ url_for('main.bpjs_validator') }}">
+            <label for="nomor_bpjs" class="form-label fw-semibold small">Nomor BPJS Kesehatan (13 digit)</label>
+            <input type="text" class="form-control form-control-custom" id="nomor_bpjs" name="nomor_bpjs"
+                   placeholder="Contoh: 0001234567890" value="{{ input_nomor }}" maxlength="20" autocomplete="off">
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="d-flex flex-wrap gap-2">
+                {% for contoh in contoh_nomor[:3] %}
+                <button type="button" class="btn btn-sm btn-outline-custom py-1 px-3 btn-example-fill" data-nomor="{{ contoh.nomor }}">{{ contoh.nomor }}</button>
+                {% endfor %}
+              </div>
+            </div>
+            <button type="submit" class="btn-primary-custom mt-4 w-100 justify-content-center">Validasi Sekarang</button>
+          </form>
+
+          {% if hasil %}
+          <div class="result-panel {{ 'accepted' if hasil.diterima else 'rejected' }}">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              {% if hasil.diterima %}
+                <span class="badge-accept-custom">DITERIMA</span>
+              {% else %}
+                <span class="badge-reject-custom">DITOLAK</span>
+              {% endif %}
+              <span class="font-mono small text-muted-custom">final state: {{ hasil.final_state }}</span>
+            </div>
+            <p class="mb-2">{{ hasil.alasan }}</p>
+            <div class="small text-muted-custom">
+              Input: <span class="font-mono">"{{ hasil.input }}"</span> &middot; Panjang: {{ hasil.panjang_input }} karakter &middot; Langkah transisi: {{ hasil.jumlah_langkah }}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- SIDEBAR: CONTOH & RIWAYAT -->
+      <div class="col-lg-5 reveal">
+        <div class="card-custom mb-4">
+          <h6 class="mb-3">Contoh Data Uji</h6>
+          <div class="d-grid gap-2">
+            {% for contoh in contoh_nomor %}
+            <div class="d-flex justify-content-between align-items-center border rounded-3 px-3 py-2" style="border-color: var(--color-border) !important;">
+              <div>
+                <div class="font-mono small">{{ contoh.nomor }}</div>
+                <div class="text-muted-custom" style="font-size: 0.76rem;">{{ contoh.keterangan }}</div>
+              </div>
+              {% if contoh.status_harapan == 'diterima' %}
+                <span class="badge-accept-custom">Valid</span>
+              {% else %}
+                <span class="badge-reject-custom">Invalid</span>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        {% if riwayat %}
+        <div class="card-custom">
+          <h6 class="mb-3">Riwayat Validasi (Sesi Ini)</h6>
+          <div class="d-grid gap-2">
+            {% for r in riwayat %}
+            <div class="d-flex justify-content-between align-items-center py-2 {% if not loop.last %}border-bottom{% endif %}">
+              <span class="font-mono small">{{ r.input }}</span>
+              {% if r.diterima %}
+                <span class="badge-accept-custom">Valid</span>
+              {% else %}
+                <span class="badge-reject-custom">Invalid</span>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pt-0 text-center reveal">
+  <div class="container">
+    <a href="{{ url_for('main.dfa_simulation') }}" class="btn-outline-custom">Lihat Simulasi Langkah-per-Langkah &#8594;</a>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.querySelectorAll('.btn-example-fill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('nomor_bpjs').value = btn.dataset.nomor;
+    });
+  });
+</script>
+{% endblock %}

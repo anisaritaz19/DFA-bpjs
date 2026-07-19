@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+
+<section class="pt-3">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 reveal">
+        <span class="eyebrow">Hubungi Kami</span>
+        <h1 class="mt-2 mb-3">Ada pertanyaan tentang proyek ini?</h1>
+        <p class="text-muted-custom mb-4">
+          Kirimkan pesan seputar implementasi DFA, format Nomor BPJS Kesehatan,
+          atau proyek Teori Bahasa dan Otomata ini.
+        </p>
+
+        <div class="d-grid gap-3">
+          <div class="d-flex align-items-center gap-3 card-custom py-3 px-4">
+            <div class="icon-badge blue mb-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </div>
+            <div>
+              <div class="small text-muted-custom">Email</div>
+              <div class="fw-semibold">mahasiswa@unibba.ac.id</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3 card-custom py-3 px-4">
+            <div class="icon-badge green mb-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div>
+              <div class="small text-muted-custom">Mata Kuliah</div>
+              <div class="fw-semibold">Teori Bahasa dan Otomata</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3 card-custom py-3 px-4">
+            <div class="icon-badge cream mb-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <div>
+              <div class="small text-muted-custom">Program Studi</div>
+              <div class="fw-semibold">Teknik Informatika</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7 reveal">
+        <div class="card-custom">
+          {% if terkirim %}
+          <div class="result-panel accepted mb-4" style="margin-top:0;">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge-accept-custom">TERKIRIM</span>
+            </div>
+            <p class="mb-0">Pesan kamu berhasil dikirim. Terima kasih sudah menghubungi kami!</p>
+          </div>
+          {% endif %}
+
+          <form method="POST" action="{{ url_for('main.contact') }}" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Nama Lengkap</label>
+              <input type="text" name="nama" class="form-control form-control-custom" style="font-family: var(--font-body); letter-spacing: normal; font-size: 0.95rem;" placeholder="Nama kamu" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Email</label>
+              <input type="email" name="email" class="form-control form-control-custom" style="font-family: var(--font-body); letter-spacing: normal; font-size: 0.95rem;" placeholder="email@contoh.com" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Subjek</label>
+              <input type="text" name="subjek" class="form-control form-control-custom" style="font-family: var(--font-body); letter-spacing: normal; font-size: 0.95rem;" placeholder="Tentang apa pesan ini?">
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Pesan</label>
+              <textarea name="pesan" rows="5" class="form-control form-control-custom" style="font-family: var(--font-body); letter-spacing: normal; font-size: 0.95rem;" placeholder="Tulis pesan kamu di sini..." required></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-primary-custom w-100 justify-content-center">Kirim Pesan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
